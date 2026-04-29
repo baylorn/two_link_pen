@@ -1,0 +1,5 @@
+file 'part2_free_swing_anim.mp4'
+file 'part4_lqr_anim.mp4'
+file 'part5_swingup_anim.mp4'
+file 'part6_python_collocation_anim.mp4'
+file 'part7_equilibria_tour_anim.mp4'

@@ -1,0 +1,235 @@
+=================================================================
+SYSTEM PARAMETERS
+=================================================================
+  m1=1.0 kg,  m2=1.5 kg
+  l1=0.5 m,   l2=1.0 m
+  r1=0.25 m,   r2=0.50 m
+  I1=0.02083 kg*m^2,  I2=0.12500 kg*m^2
+  alpha=0.95833,  beta=0.37500,  delta=0.50000
+
+=================================================================
+PART 2: FREE-SWING SIMULATION 
+=================================================================
+  IC: th1=60.0 deg, th2=30.0 deg, dth1=0.000 rad/s, dth2=0.020 rad/s
+  Solver completed successfully.
+
+=================================================================
+PART 3: EQUILIBRIUM POINTS AND LINEARIZATION
+=================================================================
+  Equilibrium configurations (qdot = 0):
+    A (upright)                   th1=  90.0 deg  th2=   0.0 deg  G=[0.0000, 0.0000]
+    B (link1^, link2v)            th1=  90.0 deg  th2=-180.0 deg  G=[0.0000, 0.0000]
+    C (hanging)                   th1= -90.0 deg  th2=   0.0 deg  G=[0.0000, 0.0000]
+    D (link1v, link2^)            th1= -90.0 deg  th2= 180.0 deg  G=[0.0000, 0.0000]
+
+  M at upright equilibrium:
+    1.7083    0.8750
+    0.8750    0.5000
+
+  Gravity Jacobian Kq:
+  -17.1675   -7.3575
+   -7.3575   -7.3575
+
+  A_lin:
+         0         0    1.0000         0
+         0         0         0    1.0000
+   24.2365  -31.1612         0         0
+  -27.6988   69.2471         0         0
+
+  B_lin^T:          0         0    5.6471   -9.8824
+
+  Open-loop eigenvalues of A_lin:
+   -9.1515
+   -3.1198
+    9.1515
+    3.1198
+
+  (Positive real parts => upright equilibrium is unstable)
+  Controllability matrix rank: 4/4  ->  CONTROLLABLE
+
+=================================================================
+PART 4: LQR STABILIZATION AT UPRIGHT EQUILIBRIUM
+=================================================================
+  LQR gain K = [-527.4506, -453.0214, -181.5015, -116.4955]
+  Closed-loop eigenvalues:
+   1.0e+02 *
+
+  -1.1443 + 0.0000i
+  -0.0482 + 0.0000i
+  -0.0353 + 0.0051i
+  -0.0353 - 0.0051i
+
+  (All negative real parts => stable)
+  Tolerance-calibrated Lyapunov threshold V_thresh = 7493.73
+  IC: th1=81.41 deg (D=-8.59 deg),  th2=5.73 deg
+  Solver completed successfully.
+
+  Basin boundary search on the zero-velocity angle slice:
+    directions tested: 72
+    initial radius: 4.0 deg, growth factor: 1.60, max radius: 220.0 deg
+    bisection refinements per direction: 8
+    parallel execution requested: true
+
+    total ODE solves: 922
+    approximate stabilizable th1 range: [33.9, 146.1] deg
+    approximate stabilizable th2 range: [-66.8, 66.8] deg
+    directions bracketed before r_max: 72 / 72
+
+  Ellipsoidal ROA estimate from V(e) = e'P_lqr e:
+    slice-seeded level c_slice = 88.3475
+    verified ellipsoid level  c_roa   = 3.1922
+    (V_thresh from tolerances           = 7493.7252  for reference)
+    conservative component bounds from e'Pe <= c_roa:
+      |theta1| <= 11.04 deg   |theta2| <= 15.22 deg
+      |dtheta1| <= 174.92 deg/s  |dtheta2| <= 301.71 deg/s
+
+
+  Boundary validation on the zero-velocity slice:
+    inside-point success rate:  12 / 12
+    outside-point success rate: 0 / 12
+
+  ROA data available in variable: part4_roa_data
+
+  LQR handoff ellipsoid level: ROA-verified ellipsoid  (c_roa=3.19)
+
+=================================================================
+PART 7 PREP: LOCAL LQR DESIGNS FOR EQUILIBRIA TOUR
+=================================================================
+  A_upright : controllability rank 4/4, basin level 4688.0740
+  B_updown  : controllability rank 4/4, basin level 46.2099
+  C_hanging : controllability rank 4/4, basin level 168.5014
+  D_downup  : controllability rank 4/4, basin level 768.8437
+
+
+=================================================================
+PART 5 (BONUS): SWING-UP CONTROLLER + LQR SWITCHING
+=================================================================
+  Link-1 E1* target  = 9.8100 J
+  IC: th1=-90.0 deg (hanging straight down)
+  *** Switched to LQR at t = 16.979 s ***
+  Solver completed successfully.
+
+=================================================================
+PART 6: TRAJECTORY-OPTIMIZED SWING-UP + LQR SWITCHING
+=================================================================
+  IC: th1=-90.0 deg, th2=0.0 deg (hanging)
+  Planner backend: Python generalized segment planner
+  Python script: C:\Users\baylo\OneDrive\Documents\School\Spring2026\ME8200\ME8200_Project\clean_project\python\part7_segment_planner.py
+  Mesh: 31 nodes over 4.50 s
+  Torque limit: 100.0 N*m
+  LQR handoff: ROA-verified ellipsoid  (c_roa=3.19)
+  Python runtime: WSL (Ubuntu-24.04, ~/drake-part6/bin/python)
+  Launching Python segment planner via WSL with live console output...
+  Python progress will stream below.
+
+========================================================================
+PYTHON PART 7 GENERALIZED SEGMENT
+========================================================================
+Start eq:     C_hanging
+Target eq:    A_upright
+Target LQR:   A_upright
+Nodes:        31
+Horizon:      4.50 s
+Torque bound: 100.0 N*m
+  Seed zero         score=   50686.175  terminal_V= 50461.175  tip_h=  -1.500
+  Seed sine_fast    score=   53004.874  terminal_V= 52822.480  tip_h=  -1.201
+  Seed sine         score=  540685.374  terminal_V=540678.743  tip_h=   0.985
+  Seed bangbang     score= 3651262.243  terminal_V=3651244.068  tip_h=   0.647
+  Seed bangbang_rev score= 3654655.496  terminal_V=3654637.314  tip_h=   0.647
+  Seed biased_sine  score= 3565489.130  terminal_V=3565488.951  tip_h=   1.415
+  Best seed: zero  (score=50686.175)
+Optimization success: True
+Solver result:        SolutionResult.kSolutionFound
+Optimal cost:         2.945
+Terminal V(e):        0.000
+Terminal state:       [ 1.571e+00  3.000e-04 -8.000e-04 -5.000e-04]
+LQR handoff reached at t = 1.865 s
+
+  *** Switched to LQR at t = 1.865 s ***  (th1=102.0 deg, th2=-15.0 deg)
+  Python generalized segment completed successfully.
+
+
+=================================================================
+PART 7: EQUILIBRIA TOUR ANIMATION
+=================================================================
+  Planner backend: Python generalized segment planner
+  Mesh: 25 nodes per segment, base horizon 3.50 s
+  Torque limit: 100.0 N*m
+  Python runtime: WSL (Ubuntu-24.04, ~/drake-part6/bin/python)
+
+  Segment 1: C_hanging -> A_upright
+  Reusing Part 6 collocation result (C_hanging -> A_upright).
+
+========================================================================
+PYTHON PART 7 GENERALIZED SEGMENT
+========================================================================
+Start eq:     A_upright
+Target eq:    B_updown
+Target LQR:   B_updown
+Nodes:        25
+Horizon:      3.50 s
+Torque bound: 100.0 N*m
+  Seed zero         score=    2343.020  terminal_V=  2243.020  tip_h=   1.500
+  Seed sine_fast    score=    6727.608  terminal_V=  6727.566  tip_h=  -0.541
+  Seed sine         score=    8713.976  terminal_V=  8661.852  tip_h=   0.944
+  Seed bangbang     score=   92171.040  terminal_V= 92167.761  tip_h=  -0.862
+  Seed bangbang_rev score=   92217.622  terminal_V= 92214.338  tip_h=  -0.862
+  Seed biased_sine  score=    4291.320  terminal_V=  4276.639  tip_h=  -1.266
+  Best seed: zero  (score=2343.020)
+Optimization success: True
+Solver result:        SolutionResult.kSolutionFound
+Optimal cost:         2.930
+Terminal V(e):        0.001
+Terminal state:       [ 1.5720e+00 -3.1398e+00 -7.0000e-04  1.0000e-03]
+LQR handoff reached at t = 2.788 s
+
+========================================================================
+PYTHON PART 7 GENERALIZED SEGMENT
+========================================================================
+Start eq:     B_updown
+Target eq:    D_downup
+Target LQR:   D_downup
+Nodes:        25
+Horizon:      3.50 s
+Torque bound: 100.0 N*m
+  Seed zero         score=    7249.871  terminal_V=  7224.871  tip_h=  -0.500
+  Seed sine_fast    score=   29714.576  terminal_V= 29699.723  tip_h=  -0.271
+  Seed sine         score=  205559.453  terminal_V=205515.628  tip_h=  -0.824
+  Seed bangbang     score=  450078.694  terminal_V=450011.257  tip_h=  -1.142
+  Seed bangbang_rev score=  458096.365  terminal_V=458025.277  tip_h=  -1.186
+  Seed biased_sine  score=  295416.756  terminal_V=295412.192  tip_h=   0.927
+  Best seed: zero  (score=7249.871)
+Optimization success: True
+Solver result:        SolutionResult.kSolutionFound
+Optimal cost:         2.926
+Terminal V(e):        0.002
+Terminal state:       [-1.5712e+00 -3.1427e+00  6.0000e-04  1.7000e-03]
+LQR handoff reached at t = 2.176 s
+
+========================================================================
+PYTHON PART 7 GENERALIZED SEGMENT
+========================================================================
+Start eq:     D_downup
+Target eq:    C_hanging
+Target LQR:   C_hanging
+Nodes:        25
+Horizon:      3.50 s
+Torque bound: 100.0 N*m
+  Seed zero         score=    2618.884  terminal_V=  2518.884  tip_h=   0.500
+  Seed sine_fast    score=    2034.989  terminal_V=  1997.206  tip_h=  -0.271
+  Seed sine         score=    8232.764  terminal_V=  8144.919  tip_h=   0.375
+  Seed bangbang     score=   11863.402  terminal_V= 11843.396  tip_h=  -0.605
+  Seed bangbang_rev score=   12465.292  terminal_V= 12457.532  tip_h=  -0.943
+  Seed biased_sine  score=  146052.269  terminal_V=145891.883  tip_h=   1.033
+  Best seed: sine_fast  (score=2034.989)
+Optimization success: True
+Solver result:        SolutionResult.kSolutionFound
+Optimal cost:         3.764
+Terminal V(e):        0.005
+Terminal state:       [-1.57e+00  2.00e-04 -7.70e-03 -4.20e-03]
+LQR handoff reached at t = 2.502 s
+
+=================================================================
+ALL SIMULATIONS COMPLETE
+=================================================================
+>> 
